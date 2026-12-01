@@ -1,0 +1,192 @@
+:root {
+  --cyan: #51d9ed;
+  --violet: #205aa8;
+  --pink: #fb8a57;
+  --line: #334d71;
+}
+
+body {
+  background: radial-gradient(ellipse at 80% 0%, #153c5a, transparent 36rem), #0c192f;
+}
+
+body:has(#dashboard.active, #guide.active) {
+  color: #101e36;
+  background: #fff8ec;
+}
+
+.app {max-width: 1320px; padding: clamp(14px, 2.8vw, 36px)}
+.arcade-top {align-items: center; margin-bottom: 22px}
+.arcade-brand {background: none; border: 0; padding: 0; color: inherit; font-weight: 900; cursor: pointer}
+.arcade-mark {width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: #ffca53; color: #0b2942; font-size: 29px; line-height: 1}
+.arcade-nav {display: flex; flex-wrap: wrap; justify-content: end; gap: 8px}
+body:has(#dashboard.active, #guide.active) .arcade-nav .btn {background: #fffdf8; color: #101e36; border-color: #e7dac6}
+.arcade-nav .btn[aria-current="page"],
+body:has(#dashboard.active, #guide.active) .arcade-nav .btn[aria-current="page"] {background: #16456a; color: white; border-color: #16456a}
+.btn:focus-visible, .option:focus-visible, .sea-cell:focus-visible, .mcard:focus-visible, summary:focus-visible {outline: 3px solid #f2b52a; outline-offset: 3px}
+.btn:disabled {cursor: default; opacity: .48; transform: none}
+.view[data-arena] .primary {background: #127598; color: white}
+
+.grammar-hero {
+  display: grid;
+  grid-template-columns: .88fr 1.12fr;
+  min-height: 365px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #0b344e;
+  color: white;
+  margin-bottom: 27px;
+}
+.hero-copy {position: relative; z-index: 1; align-self: center; padding: clamp(26px, 4.6vw, 62px)}
+.hero-copy h1 {margin: 0; font-size: clamp(44px, 6.2vw, 92px); line-height: .94; letter-spacing: -.07em}
+.hero-copy p {max-width: 30ch; line-height: 1.6; color: #d8f4fc; margin: 20px 0}
+.hero-button {display: inline-flex; background: #ffce58; color: #12223a; text-decoration: none}
+.hero-art {position: relative; min-width: 0; background: #08798a url("assets/arcade-hero.webp") center / cover no-repeat}
+.hero-art::after {content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b344e, transparent 28%)}
+
+[data-arena="fleet"] {--arena: #047590; --arena-light: #a2eff4}
+[data-arena="rush"] {--arena: #f5b821; --arena-light: #fff3ac}
+[data-arena="decoder"] {--arena: #cf503e; --arena-light: #ffd4ab}
+[data-arena="pairs"] {--arena: #078166; --arena-light: #aef5c9}
+[data-arena="defuse"] {--arena: #1652a5; --arena-light: #9ad8ff}
+[data-arena="clash"] {--arena: #eb7642; --arena-light: #ffe6b4}
+[data-arena="jeopardy"] {--arena: #083e76; --arena-light: #8dd7f7}
+[data-arena="ladder"] {--arena: #248047; --arena-light: #e6f88a}
+[data-arena="festival"] {--arena: #cf4356; --arena-light: #ffd7b8}
+[data-arena="confidence"] {--arena: #076c87; --arena-light: #b1f1ea}
+[data-arena="mogul"] {--arena: #cc6633; --arena-light: #ffe4a0}
+
+.game-grid {gap: 18px; scroll-margin-top: 16px}
+#dashboard .game {padding: 0; min-height: auto; overflow: hidden; border: 1px solid #e8dcc9; background: #fffdf8; box-shadow: 0 8px 22px #442b1010; cursor: auto}
+#dashboard .game:hover {transform: translateY(-3px); border-color: #c6b79d; box-shadow: 0 12px 24px #442b101c}
+.game-art, .arena-strip {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--arena);
+  background-image: linear-gradient(90deg,#fff3 1px,transparent 1px),linear-gradient(0deg,#fff3 1px,transparent 1px);
+  background-size: 28px 28px;
+}
+.game-art {height: 112px}
+.game-art::before, .game-art::after, .arena-strip::before, .arena-strip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 22px;
+  width: 118px;
+  height: 78px;
+  background: var(--arena-light);
+  box-shadow: 0 11px 30px #101d3d28;
+}
+.game-art::before, .arena-strip::before {transform: translateX(-42px) rotate(-22deg)}
+.game-art::after, .arena-strip::after {transform: translateX(47px) rotate(22deg); opacity: .62}
+.game-art span, .arena-strip span {filter: drop-shadow(0 5px 5px #14213d44); font-size: 54px; line-height: 1}
+.game-copy {padding: 19px; display: flex; flex: 1; flex-direction: column}
+#dashboard .game h2 {margin: 0; color: #102d43; line-height: 1.15; font-size: 23px}
+#dashboard .game p {color: #425970; margin: 9px 0 0}
+#dashboard .game-meta {margin: auto 0 0; padding: 15px 0 13px}
+#dashboard .game-meta span {font-size: 12px; color: #314d66; border-color: #e8e2d6; background: #f9f4e9}
+#dashboard .game-actions .soft {color: #143650; background: #f3f4ef; border-color: #dfe2d8}
+#dashboard .game-actions .primary {background: #14546c; color: white}
+
+.arena-strip {height: 88px; border-radius: 20px; margin: 0 auto 15px; max-width: 1050px}
+#battleship > .arena-strip, #mogul > .arena-strip {max-width: none}
+.arena-strip::before,.arena-strip::after {height: 68px}
+.arena-strip span {font-size: 46px}
+.shell, .mogul-shell, .fleet-shell .glass {border-color: #365577; background-color: #142843}
+.question {overflow-wrap: anywhere}
+.mcard {min-height: 90px; height: auto; padding: 10px; overflow-wrap: anywhere}
+.mog-center {background: radial-gradient(circle at 50% 20%, #194b69, #132948 66%, #0b172b); border-color: #376786}
+.mog-owner.p0 {background: #15548a}
+.mog-owner.p1 {background: #983a19}
+.mog-logo {background-image: linear-gradient(135deg,#ffce58,#ff8b50,#62dfe9)}
+.guide-head h1 {font-size: clamp(39px, 6vw, 70px); margin: 6px 0; letter-spacing: -.05em}
+.guide-head p {color: #425970; margin: 8px 0 24px}
+.rule-gallery {display: grid; gap: 14px; max-width: 980px}
+.rule-card {background: #fffdf8; color: #12324d; border: 1px solid #e8dcc9; border-left: 6px solid var(--rule-accent,#07807e); border-radius: 17px; padding: 0 19px}
+.rule-card > summary {font-size: 19px; font-weight: 850; cursor: pointer; padding: 17px 0}
+.rule-card ul {padding-left: 22px; color: #385168; line-height: 1.65}
+.rule-card li + li {margin-top: 7px}
+.rule-card strong {color: #132d44}
+.rule-example {display: block; color: #145b6c; margin-top: 4px}
+.sr-only {position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+
+@media (max-width: 740px) {
+  .grammar-hero {grid-template-columns: 1fr; min-height: 0; border-radius: 22px}
+  .hero-art {min-height: 185px; background-position: 50% 65%}
+  .hero-art::after {background: linear-gradient(#0b344e,transparent 23%)}
+  .hero-copy {padding-bottom: 10px}
+  .hero-copy h1 {font-size: clamp(44px, 11vw, 72px)}
+}
+@media (max-width: 495px) {
+  .arcade-top {align-items: flex-start}
+  .arcade-brand {text-align: left; font-size: 14px}
+  .arcade-nav .btn {padding: 9px 10px; font-size: 13px}
+  .bar .score {font-size: 18px}
+  .shell {padding: 15px}
+  .mcard {padding: 9px 5px; font-size: 13px}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {scroll-behavior: auto!important; animation-duration: .01ms!important; transition-duration: .01ms!important}
+}
+
+.jeopardy-tools {display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px}
+.jeopardy-tools select {font: inherit; color: white; background: #1c405d; border: 1px solid #4c7797; border-radius: 9px; padding: 8px}
+#jProgress {color: #b7dfeb; margin-left: auto}
+#jeopardy .board {min-width: 580px}
+#jeopardy .cat {text-transform: none; font-size: 15px; color: #b7f6ff}
+#jeopardy .value {min-height: 65px; border-radius: 8px; display: grid; place-items: center; background: #144779}
+#jeopardy .value:not(:disabled):hover {background: #265f95}
+#jeopardy .value.used {opacity: .45}
+#modalQ, #modalA {white-space: pre-line}
+#modalControls {display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 15px}
+.j-blue {background: #175b9e; color: white}
+.j-orange {background: #9c3e1c; color: white}
+@media (max-width: 640px) {
+  #jeopardy .board {min-width: 0; gap: 3px}
+  #jeopardy .cat {font-size: 10px; padding: 8px 2px; overflow-wrap: anywhere}
+  #jeopardy .value {font-size: 18px; min-height: 48px; padding: 7px 1px}
+  #jProgress {margin-left: 0}
+}
+.hero-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 12px 19px}
+.hero-link {color: #e3f7ff; text-underline-offset: 4px; font-weight: 750}
+
+[data-arena="fleet"] {--arena-art: url("assets/fleet.webp")}
+[data-arena="rush"] {--arena-art: url("assets/rush.webp")}
+[data-arena="decoder"] {--arena-art: url("assets/decoder.webp")}
+[data-arena="pairs"] {--arena-art: url("assets/pairs.webp")}
+[data-arena="defuse"] {--arena-art: url("assets/defuse.webp")}
+[data-arena="clash"] {--arena-art: url("assets/clash.webp")}
+[data-arena="jeopardy"] {--arena-art: url("assets/jeopardy.webp")}
+[data-arena="ladder"] {--arena-art: url("assets/ladder.webp")}
+[data-arena="festival"] {--arena-art: url("assets/festival.webp")}
+[data-arena="confidence"] {--arena-art: url("assets/confidence.webp")}
+[data-arena="mogul"] {--arena-art: url("assets/mogul.webp")}
+
+.game-art::before, .arena-strip::before {
+  border-radius: 0;
+  width: 210px;
+  height: 100%;
+  background: var(--arena-art) center / 200px 200px no-repeat;
+  transform: none;
+  box-shadow: none;
+  mask-image: linear-gradient(to right, transparent 4%, #000 20%, #000 80%, transparent 96%);
+}
+.game-art {height: 146px}
+.game-art::after, .arena-strip::after {display: none}
+.game-art span, .arena-strip span {display: none}
+.arena-strip {
+  place-items: center start;
+  height: 100px;
+  padding: 0 18px;
+  background-image: linear-gradient(105deg, #0e2742 28%, #0e2742dd 51%, transparent 95%);
+}
+.arena-strip::before {
+  right: 0;
+  width: min(200px,43%);
+  background-size: cover;
+  mask-image: linear-gradient(to right, transparent, #000 34%);
+}
+.arena-strip h1 {margin: 0; font-size: clamp(23px,4vw,39px); letter-spacing: -.045em}
